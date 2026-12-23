@@ -112,14 +112,21 @@ def hero(mode):
     t, h = theme(mode), 304
     rows = (DATA / "portrait.txt").read_text().split()
     n, cell, px, py = len(rows), 4.7, 22, 20
-    groups = {}
+    out = []
+    # one group per row, so rows can build up, slide and catch the scan line
     for y, row in enumerate(rows):
+        shades_in_row = {}
         for x, c in enumerate(row):
             if c != ".":
-                b = min(11, int(((n - y) / n * .7 + noise(x, y) * .3) * 12))
-                groups.setdefault((int(c), b), []).append(sq(px + x * cell, py + y * cell, 4))
-    out = [f'<path class="p d{b}" fill="{t["portrait"][c]}" d="{"".join(v)}"/>'
-           for (c, b), v in sorted(groups.items())]
+                shades_in_row.setdefault(int(c), []).append(sq(px + x * cell, py + y * cell, 4))
+        if not shades_in_row:
+            continue
+        paths = "".join(f'<path fill="{t["portrait"][c]}" d="{"".join(v)}"/>' for c, v in sorted(shades_in_row.items()))
+        every = "".join("".join(v) for v in shades_in_row.values())
+        band = "abcab"[int(noise(y // 4, 7) * 4.99)]
+        out.append(f'<g class="p" style="animation-delay:{(n - y) / n * 1.4 + noise(y) * .25:.2f}s">'
+                   f'<g class="r{band}"><g class="v" style="animation-delay:{y * .035 - 6:.2f}s">{paths}'
+                   f'<path class="s" style="animation-delay:{y * .045 + 2.2:.2f}s" fill="{t["text"]}" d="{every}"/></g></g></g>')
 
     # name on an empty contribution graph
     name = P["pixel_name"].upper()
@@ -145,7 +152,16 @@ def hero(mode):
     out.append(text(left, y + 76, P["location"], t["dim"], 14))
     # 18s loop: build, hold, scatter. Base state is fully visible.
     css = ("@keyframes b{0%{opacity:0}4%,95%{opacity:1}100%{opacity:0}}.p{animation:b 18s linear infinite both}"
-           + "".join(f".d{i}{{animation-delay:{i*.13:.2f}s}}.n{i}{{animation-delay:{.5+i*.13:.2f}s}}" for i in range(12)))
+           # gentle wave through the rows
+           "@keyframes v{0%,100%{transform:translateX(-1.6px)}50%{transform:translateX(1.6px)}}.v{animation:v 3s ease-in-out infinite}"
+           # scan line
+           "@keyframes s{0%,9%,100%{opacity:0}3%{opacity:.6}}.s{opacity:0;animation:s 4.5s linear infinite both}"
+           # glitch: bands of rows jump sideways
+           "@keyframes ga{0%,30%,33%,71%,74%,100%{transform:none}30.4%{transform:translateX(13px)}31.4%{transform:translateX(-8px)}32.4%{transform:translateX(4px)}71.4%{transform:translateX(-14px)}72.8%{transform:translateX(7px)}}"
+           "@keyframes gb{0%,30%,33%,71%,74%,100%{transform:none}30.4%{transform:translateX(-11px)}31.6%{transform:translateX(9px)}71.6%{transform:translateX(12px)}73%{transform:translateX(-5px)}}"
+           "@keyframes gc{0%,30.6%,32.6%,100%{transform:none}31.2%{transform:translateX(6px)}}"
+           ".ra{animation:ga 9s steps(1) infinite}.rb{animation:gb 9s steps(1) infinite}.rc{animation:gc 9s steps(1) infinite}"
+           + "".join(f".n{i}{{animation-delay:{.5+i*.13:.2f}s}}" for i in range(12)))
     card("hero", mode, W, h, f'{P["full_name"]}, {P["title"]}, {P["location"]}', "".join(out), css, "TLR")
 
 
