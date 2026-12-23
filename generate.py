@@ -77,13 +77,27 @@ def sq(x, y, s):
     return f"M{x:.1f} {y:.1f}h{s}v{s}h-{s}z"
 
 
-def card(name, mode, w, h, label, body, css=""):
+def card(name, mode, w, h, label, body, css="", edges="LR", rule=False):
+    """One slice of the single profile box. edges: any of T, R, B, L."""
     t = theme(mode)
+    r, a, b, c, d = 8, .5, w - .5, .5, h - .5
+    p = {"L": f"M{a} {r if 'T' in edges else 0}V{h - r if 'B' in edges else h}",
+         "R": f"M{b} {r if 'T' in edges else 0}V{h - r if 'B' in edges else h}",
+         "T": f"M{a} {r}Q{a} {c} {r} {c}H{w - r}Q{b} {c} {b} {r}",
+         "B": f"M{a} {h - r}Q{a} {d} {r} {d}H{w - r}Q{b} {d} {b} {h - r}"}
+    frame = "".join(p[e] for e in edges)
+    if "T" in edges:
+        bg = f"M0 {h}V{r}Q0 0 {r} 0H{w-r}Q{w} 0 {w} {r}V{h}z"
+    elif "B" in edges:
+        bg = f"M0 0H{w}V{h-r}Q{w} {h} {w-r} {h}H{r}Q0 {h} 0 {h-r}z"
+    else:
+        bg = f"M0 0H{w}V{h}H0z"
+    line = f'<path d="M24 .5H{w-24}" stroke="{t["line"]}"/>' if rule else ""
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
            f'role="img" aria-label="{escape(label, quote=True)}" font-family="{MONO}">'
            f"<title>{escape(label)}</title><style>{css}"
            "@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>"
-           f'<rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="8" fill="{t["bg"]}" stroke="{t["line"]}"/>'
+           f'<path d="{bg}" fill="{t["bg"]}"/>{line}<path d="{frame}" fill="none" stroke="{t["line"]}"/>'
            f"{body}</svg>\n")
     (OUT / f"{name}-{mode}.svg").write_text(svg, "utf-8")
 
@@ -132,7 +146,7 @@ def hero(mode):
     # 18s loop: build, hold, scatter. Base state is fully visible.
     css = ("@keyframes b{0%{opacity:0}4%,95%{opacity:1}100%{opacity:0}}.p{animation:b 18s linear infinite both}"
            + "".join(f".d{i}{{animation-delay:{i*.13:.2f}s}}.n{i}{{animation-delay:{.5+i*.13:.2f}s}}" for i in range(12)))
-    card("hero", mode, W, h, f'{P["full_name"]}, {P["title"]}, {P["location"]}', "".join(out), css)
+    card("hero", mode, W, h, f'{P["full_name"]}, {P["title"]}, {P["location"]}', "".join(out), css, "TLR")
 
 
 def about(mode):
@@ -156,7 +170,7 @@ def about(mode):
         out.append(f'<g class="r" style="animation-delay:{.2+i*.22:.2f}s">{row}</g>')
     css = ("@keyframes r{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}.r{animation:r .45s ease-out both}"
            "@keyframes g{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}.g{stroke-dasharray:1;animation:g 1.5s ease-out both}")
-    card("about", mode, W, h, "About: " + "; ".join(f"{a}: {b}" for a, b in log), "".join(out), css)
+    card("about", mode, W, h, "About: " + "; ".join(f"{a}: {b}" for a, b in log), "".join(out), css, rule=True)
 
 
 def stack(mode):
@@ -172,31 +186,41 @@ def stack(mode):
                    + text(f"{x+tw/2:.1f}", y + 68, it["name"], t["text"], 13, 'text-anchor="middle"') + "</g>")
     rows = -(-len(items) // per)
     css = "@keyframes r{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.r{animation:r .4s ease-out both}"
-    card("stack", mode, W, 52 + rows * (th + gap) + 14, "Stack: " + ", ".join(i["name"] for i in items), "".join(out), css)
+    card("stack", mode, W, 52 + rows * (th + gap) + 14, "Stack: " + ", ".join(i["name"] for i in items), "".join(out), css, rule=True)
 
 
 def projects(mode):
     t = theme(mode)
-    for p in P["projects"]:
-        out = [f'<rect x="20" y="22" width="11" height="11" rx="2" fill="{t["acc"]}"/>',
-               text(40, 33, p["name"], t["text"], 16, 'font-weight="700"')]
-        out += [text(20, 64 + i * 21, l, t["dim"], 14) for i, l in enumerate(p["lines"])]
-        out.append(text(20, 118, p["tags"], t["acc"], 13))
-        card("project-" + p["file"], mode, 416, 138, f'{p["name"]}: {" ".join(p["lines"])}', "".join(out))
+    card("projects", mode, W, 46, "Projects", header(t, "projects", "ls ~/work"), rule=True)
+    for i, p in enumerate(P["projects"]):
+        left = i % 2 == 0
+        x = 24 if left else 5
+        bottom = 24 if i >= len(P["projects"]) - 2 else 10
+        out = [f'<rect x="{x}" y="0" width="394" height="124" rx="6" fill="{t["empty"]}"/>',
+               text(x + 18, 31, p["name"], t["text"], 16, 'font-weight="700"')]
+        out += [text(x + 18, 58 + k * 20, l, t["dim"], 14) for k, l in enumerate(p["lines"])]
+        out.append(text(x + 18, 107, p["tags"], t["acc"], 13))
+        card("project-" + p["file"], mode, 423, 124 + bottom, f'{p["name"]}: {" ".join(p["lines"])}',
+             "".join(out), edges="L" if left else "R")
 
 
 def links(mode):
     t = theme(mode)
-    for it in json.loads((DATA / "links.json").read_text("utf-8")):
-        w, h = 270, 56
-        body = (f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="7" fill="none" stroke="{t["acc"]}" stroke-width="2" '
+    items = json.loads((DATA / "links.json").read_text("utf-8"))
+    tw, h = 259, 80
+    for i, it in enumerate(items):
+        first, last = i == 0, i == len(items) - 1
+        w = 288.5 if first or last else 269
+        x = 24 if first else 5
+        body = (f'<rect x="{x}" y="4" width="{tw}" height="56" rx="6" fill="{t["empty"]}"/>'
+                f'<rect x="{x+1}" y="5" width="{tw-2}" height="54" rx="6" fill="none" stroke="{t["acc"]}" stroke-width="2" '
                 'pathLength="100" stroke-dasharray="14 86" class="e"/>'
-                f'<rect x="12" y="12" width="32" height="32" rx="6" fill="{t["empty"]}"/>'
-                f'<path transform="translate(18 18) scale(.8333)" fill="{t["acc"]}" d="{it["path"]}"/>'
-                + text(56, 25, it["name"], t["text"], 14, 'font-weight="700"')
-                + text(56, 42, it["label"], t["dim"], 12))
+                f'<path transform="translate({x+18} 20)" fill="{t["acc"]}" d="{it["path"]}"/>'
+                + text(x + 58, 28, it["name"], t["text"], 14, 'font-weight="700"')
+                + text(x + 58, 46, it["label"], t["dim"], 12))
         css = "@keyframes e{to{stroke-dashoffset:-100}}.e{animation:e 6s linear infinite}"
-        card("link-" + it["file"], mode, w, h, f'{it["name"]}: {it["label"]}', body, css)
+        card("link-" + it["file"], mode, w, h, f'{it["name"]}: {it["label"]}', body, css,
+             "L" if first else "R" if last else "")
 
 
 def level(n, top):
@@ -232,7 +256,7 @@ def stats(mode):
     out += [f'<path class="w" style="animation-delay:{w*.05:.2f}s" fill="{t["heat"][l]}" d="{"".join(v)}"/>'
             for (w, l), v in sorted(cells.items())]
     css = "@keyframes w{0%,6%,100%{opacity:1}3%{opacity:.35}}.w{animation:w 9s ease-in-out infinite}"
-    card("stats", mode, W, round(gy + 7 * c + 20), "Activity: " + ", ".join(f"{v} {l}" for v, l in nums), "".join(out), css)
+    card("stats", mode, W, round(gy + 7 * c + 20), "Activity: " + ", ".join(f"{v} {l}" for v, l in nums), "".join(out), css, "LRB", rule=True)
 
 
 def fetch():
@@ -256,6 +280,10 @@ if __name__ == "__main__":
     if "--fetch" in sys.argv:
         fetch()
     OUT.mkdir(exist_ok=True)
-    for m in ("dark", "light"):
-        for f in (hero, links, about, stack, projects, stats):
-            f(m)
+    for f in (hero, links, about, stack, projects, stats):
+        f("dark")
+    used = (ROOT / "README.md").read_text("utf-8")
+    fresh = {p["file"] for p in P["projects"]}
+    for svg in OUT.glob("*.svg"):  # tidy images nothing uses any more
+        if svg.name not in used and svg.stem.removeprefix("project-").removesuffix("-dark") not in fresh | {"projects"}:
+            svg.unlink()
