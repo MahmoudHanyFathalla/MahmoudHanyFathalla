@@ -185,6 +185,20 @@ def projects(mode):
         card("project-" + p["file"], mode, 416, 138, f'{p["name"]}: {" ".join(p["lines"])}', "".join(out))
 
 
+def links(mode):
+    t = theme(mode)
+    for it in json.loads((DATA / "links.json").read_text("utf-8")):
+        w, h = 270, 56
+        body = (f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="7" fill="none" stroke="{t["acc"]}" stroke-width="2" '
+                'pathLength="100" stroke-dasharray="14 86" class="e"/>'
+                f'<rect x="12" y="12" width="32" height="32" rx="6" fill="{t["empty"]}"/>'
+                f'<path transform="translate(18 18) scale(.8333)" fill="{t["acc"]}" d="{it["path"]}"/>'
+                + text(56, 25, it["name"], t["text"], 14, 'font-weight="700"')
+                + text(56, 42, it["label"], t["dim"], 12))
+        css = "@keyframes e{to{stroke-dashoffset:-100}}.e{animation:e 6s linear infinite}"
+        card("link-" + it["file"], mode, w, h, f'{it["name"]}: {it["label"]}', body, css)
+
+
 def level(n, top):
     return 0 if n == 0 else 1 if n <= top * .15 else 2 if n <= top * .35 else 3 if n <= top * .6 else 4
 
@@ -243,5 +257,5 @@ if __name__ == "__main__":
         fetch()
     OUT.mkdir(exist_ok=True)
     for m in ("dark", "light"):
-        for f in (hero, about, stack, projects, stats):
+        for f in (hero, links, about, stack, projects, stats):
             f(m)

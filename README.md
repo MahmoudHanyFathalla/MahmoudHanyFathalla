@@ -1,9 +1,9 @@
 <img src="assets/hero-dark.svg" width="100%" alt="Mahmoud Hany Fathalla, Software Engineer, Cairo, Egypt">
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/mahmoud-hany-fathalla-6b1690219/">LinkedIn</a> &nbsp;·&nbsp;
-  <a href="https://www.instagram.com/mahmoud_hany_tms/">Instagram</a> &nbsp;·&nbsp;
-  <a href="mailto:mahmoudhanyfathalla@gmail.com">mahmoudhanyfathalla@gmail.com</a>
+  <a href="https://www.linkedin.com/in/mahmoud-hany-fathalla-6b1690219/"><img src="assets/link-linkedin-dark.svg" width="32%" alt="LinkedIn: mahmoud-hany-fathalla"></a>
+  <a href="mailto:mahmoudhanyfathalla@gmail.com"><img src="assets/link-gmail-dark.svg" width="32%" alt="Gmail: mahmoudhanyfathalla"></a>
+  <a href="https://www.instagram.com/mahmoud_hany_tms/"><img src="assets/link-instagram-dark.svg" width="32%" alt="Instagram: @mahmoud_hany_tms"></a>
 </p>
 
 <img src="assets/about-dark.svg" width="100%" alt="About me, as a git log">
