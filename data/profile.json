@@ -7,17 +7,95 @@
   "location": "Cairo, Egypt",
   "accent": "red",
   "log": [
-    ["2026", "building data and AI pipelines at Syntheia"],
-    ["May 2025", "shipped a maze-solving agent and AES/RSA image encryption"],
-    ["Feb 2025", "open-sourced 50 projects: football vision, Arabic AI, Qt tools"],
-    ["Jan 2024", "built Qayedny, a mobile app in Dart"],
-    ["Mar 2023", "took on Dell HackTrick with team DigitalSquad"],
-    ["Jul 2021", "init: unfortunately, I am a passionate software engineer"]
+    [
+      "2026",
+      "building data and AI pipelines at Syntheia"
+    ],
+    [
+      "Jul 2026",
+      "published \"Inject or Navigate?\" on arXiv, first author"
+    ],
+    [
+      "2025",
+      "co-created Flex, a Franco Arabic programming language"
+    ],
+    [
+      "Feb 2025",
+      "open-sourced 50 projects: football vision, Arabic AI, Qt tools"
+    ],
+    [
+      "Jan 2024",
+      "worked on Qayedny, a time-for-services app"
+    ],
+    [
+      "Mar 2023",
+      "took on Dell HackTrick with team DigitalSquad"
+    ],
+    [
+      "Jul 2021",
+      "init: unfortunately, I am a passionate software engineer"
+    ]
   ],
   "projects": [
-    {"file": "football", "repo": "Advanced-Football-Match-Analysis-System", "name": "Football match analysis", "lines": ["YOLOv8 finds players, ball and referees,", "then K-means splits the two teams."], "tags": "Python / YOLOv8 / OpenCV"},
-    {"file": "cv-voice", "repo": "Egyptian-Arabic-CV-Generator-Assistant", "name": "CV Voice", "lines": ["Answer questions out loud and get a", "professional CV written in Arabic."], "tags": "Python / Flask / Whisper"},
-    {"file": "syndicates", "repo": "AI-Assistants-for-Egyptian-Syndicates", "name": "Syndicate assistants", "lines": ["Chatbots that answer members' questions", "on healthcare programs and rules."], "tags": "Python / FastAPI / OpenAI"},
-    {"file": "doogl", "repo": "dooGL-Python-Package", "name": "dooGL", "lines": ["A graphics library for drawing 2D and", "3D shapes with a simple API."], "tags": "Python / OpenGL / Pygame"}
+    {
+      "file": "flex",
+      "url": "https://github.com/Flex-Language/Flex",
+      "name": "Flex",
+      "lines": [
+        "A programming language you can write in",
+        "Franco Arabic, English or C style."
+      ],
+      "tags": "Python / Parser / Language design"
+    },
+    {
+      "file": "paper",
+      "url": "https://github.com/asksyntheia/inject-or-navigate",
+      "name": "Inject or Navigate?",
+      "lines": [
+        "arXiv paper: near full-context answers",
+        "with 17x fewer input tokens."
+      ],
+      "tags": "Research / LLMs / Retrieval"
+    },
+    {
+      "file": "qayedny",
+      "url": "https://github.com/MahmoudHanyFathalla/Qayedny",
+      "name": "Qayedny",
+      "lines": [
+        "Swap services with other people, using",
+        "time as the currency instead of money."
+      ],
+      "tags": "Flutter / AWS Amplify / GraphQL"
+    },
+    {
+      "file": "doogl",
+      "url": "https://github.com/MahmoudHanyFathalla/dooGL-Python-Package",
+      "name": "dooGL",
+      "lines": [
+        "A 2D and 3D graphics library for Python.",
+        "Get it with pip install dooGL."
+      ],
+      "tags": "Python / OpenGL / PyPI"
+    },
+    {
+      "file": "cv-voice",
+      "url": "https://github.com/MahmoudHanyFathalla/Egyptian-Arabic-CV-Generator-Assistant",
+      "name": "CV Voice",
+      "lines": [
+        "Answer questions out loud and get a",
+        "professional CV written in Arabic."
+      ],
+      "tags": "Python / Flask / Whisper"
+    },
+    {
+      "file": "camera",
+      "url": "https://github.com/MahmoudHanyFathalla/Football-Match-Camera-Position-Estimation-Tool",
+      "name": "Football camera tool",
+      "lines": [
+        "Desktop app that maps match footage",
+        "onto a 2D view of the pitch."
+      ],
+      "tags": "C++ / Qt / OpenCV"
+    }
   ]
 }
