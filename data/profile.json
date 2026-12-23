@@ -12,7 +12,7 @@
     ["Feb 2025", "open-sourced 50 projects: football vision, Arabic AI, Qt tools"],
     ["Jan 2024", "built Qayedny, a mobile app in Dart"],
     ["Mar 2023", "took on Dell HackTrick with team DigitalSquad"],
-    ["Jul 2021", "init: unfortunately, a passionate software engineer"]
+    ["Jul 2021", "init: unfortunately, I am a passionate software engineer"]
   ],
   "projects": [
     {"file": "football", "repo": "Advanced-Football-Match-Analysis-System", "name": "Football match analysis", "lines": ["YOLOv8 finds players, ball and referees,", "then K-means splits the two teams."], "tags": "Python / YOLOv8 / OpenCV"},
