@@ -3,11 +3,11 @@
   "pixel_name": "MAHMOUD",
   "full_name": "Mahmoud Hany Fathalla",
   "title": "Software Engineer",
-  "focus": "legal document AI / RAG / computer vision",
+  "focus": "data pipelines / AI / computer vision",
   "location": "Cairo, Egypt",
   "accent": "red",
   "log": [
-    ["2026", "building legal document AI at Syntheia"],
+    ["2026", "building data and AI pipelines at Syntheia"],
     ["May 2025", "shipped a maze-solving agent and AES/RSA image encryption"],
     ["Feb 2025", "open-sourced 50 projects: football vision, Arabic AI, Qt tools"],
     ["Jan 2024", "built Qayedny, a mobile app in Dart"],
